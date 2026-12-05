@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎂</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- พื้นหลังประกายดาว -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ปุ่มควบคุมเพลง -->
+  <button id="musicBtn" onclick="toggleMusic()">🎵 เล่นเพลง</button>
+
+  <div class="card-container">
+    <h1 class="title" id="mainTitle">🎉 Happy Birthday! 🎂</h1>
+    <p class="subtitle" id="subTitle">คลิกที่ซองจดหมาย เพื่อเปิดอ่านคำอวยพรนะ ✨</p>
+
+    <!-- ซองจดหมาย -->
+    <div class="envelope-container" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter" id="letter">
+          
+          <!-- หน้าที่ 1: ข้อความอวยพรของคุณ -->
+          <div class="message-step1" id="step1">
+            <h3>ถึงแพรรี่ จากเพื่อนวา... 🎈</h3>
+            <p>สุขสันต์วันเกิดนะ! ขอให้มีความสุขมากๆ สุขภาพแข็งแรง สมหวังในทุกสิ่งที่ตั้งใจไว้ ยิ้มเยอะๆ พบเจอแต่สิ่งดีๆ ในทุกๆ วันนะ! ❤️</p>
+          </div>
+
+          <!-- หน้าที่ 2: ช่องให้เพื่อนพิมพ์คำอธิษฐาน -->
+          <div class="message-step2 hidden" id="step2">
+            <h3>✨ หลับตาแล้วอธิษฐานนะ ✨</h3>
+            <textarea id="wishText" placeholder="พิมพ์คำอธิษฐานของคุณตรงนี้..."></textarea>
+            <button id="sendBtn" onclick="sendWish(event)">ส่งคำอธิษฐานขึ้นฟ้า 🚀</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ปุ่มเปิดหน้าเขียนคำอธิษฐาน -->
+    <button id="makeWishBtn" class="hidden" onclick="showWishForm()">อธิษฐานขอพร ✨</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
